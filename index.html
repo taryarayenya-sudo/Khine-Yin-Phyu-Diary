@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khine Yin Phyu - 2027 Bilingual Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: rgba(255, 255, 255, 0.92);
+      --primary: #1e3a5f;
+      --accent: #c84b6a;
+      --gold: #d4a359;
+      --text: #222831;
+      --muted: #606c7a;
+      --border: #dce3ec;
+      --shadow: 0 12px 35px rgba(30, 58, 95, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* COVER / LOGIN SCREEN */
+    #coverScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #0d1f38 0%, #1c3f60 45%, #5c8ab0 80%, #dbe7f0 100%);
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .mountain-bg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      pointer-events: none;
+    }
+
+    .cover-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+
+    .cover-sub {
+      font-size: 15px;
+      opacity: 0.92;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .cover-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.92);
+      color: #1e293b;
+      font-size: 15px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .cover-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #c84b6a, #a63452);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .cover-btn:hover { opacity: 0.94; transform: translateY(-1px); }
+
+    .cover-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #ffd7de;
+      min-height: 18px;
+    }
+
+    .location-note {
+      margin-top: 18px;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    /* MAIN APP */
+    #appScreen { display: none; min-height: 100vh; }
+
+    header {
+      background: linear-gradient(120deg, #162e4d, #244b75);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    }
+
+    .brand h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      letter-spacing: 0.4px;
+    }
+    .brand p { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rose-pill {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+    .btn-sm:hover { background: rgba(255,255,255,0.28); }
+
+    .container {
+      max-width: 1220px;
+      margin: 22px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* CALENDAR */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .cal-title { font-weight: 700; color: var(--primary); font-size: 16px; }
+    .cal-nav {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary);
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .weekdays, .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .weekdays div {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 6px;
+    }
+    .day-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      position: relative;
+      transition: 0.15s;
+    }
+    .day-cell:hover { background: #edf2f7; }
+    .day-cell.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    .day-cell.holiday {
+      border-color: #f3b5c4;
+      background: #fff5f7;
+    }
+    .day-cell.active.holiday {
+      background: var(--accent);
+      color: #fff;
+    }
+    .dot-row {
+      display: flex;
+      gap: 2px;
+      margin-top: 2px;
+      font-size: 8px;
+      line-height: 1;
+    }
+
+    .holiday-list {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .holiday-list h3 {
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .holiday-item {
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #fff6f8;
+      border-left: 3px solid var(--accent);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    /* DIARY EDITOR */
+    .bilingual-page-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .date-en {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--primary);
+    }
+    .date-mm {
+      font-size: 16px;
+      color: #3f5166;
+      margin-top: 3px;
+    }
+    .holiday-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: #fde8ee;
+      color: #a63452;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .page-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .page-tab {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .page-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .add-page-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--accent);
+      background: #fff5f7;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-mode-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .meta-row { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .editor-grid.single { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .editor-grid { grid-template-columns: 1fr; }
+    }
+
+    textarea {
+      min-height: 290px;
+      resize: vertical;
+      line-height: 1.75;
+      background-image: linear-gradient(transparent 95%, #eef2f6 95%);
+      background-size: 100% 28px;
+    }
+
+    .editor-footer {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #1e3a5f, #2e5d8f);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-save:hover { opacity: 0.94; }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .rose-display { font-size: 56px; margin: 10px 0; }
+    .garden-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      max-height: 180px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #fff5f7;
+      border-radius: 12px;
+      margin: 12px 0;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER / LOGIN SCREEN -->
+  <div id="coverScreen">
+    <!-- Myanmar Hkakabo Razi Snow Mountain Illustration -->
+    <svg class="mountain-bg" viewBox="0 0 1440 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Distant misty range -->
+      <path d="M0,340 L180,220 L340,290 L520,170 L710,260 L920,160 L1140,250 L1320,190 L1440,240 L1440,500 L0,500 Z" fill="#4f7496" opacity="0.55"/>
+      <!-- Main Hkakabo Razi Peak -->
+      <path d="M0,420 L210,310 L420,370 L660,115 L760,40 L850,130 L1060,290 L1250,235 L1440,340 L1440,500 L0,500 Z" fill="#2c4e70"/>
+      <!-- Snow cap highlights -->
+      <path d="M760,40 L708,132 L735,126 L755,152 L772,118 L792,148 L818,125 L850,130 Z" fill="#ffffff" opacity="0.96"/>
+      <path d="M660,115 L620,190 L648,180 L670,205 L695,172 L708,132 Z" fill="#e6f0f8" opacity="0.88"/>
+      <path d="M1250,235 L1215,285 L1245,275 L1268,292 L1292,270 Z" fill="#edf4fa" opacity="0.8"/>
+      <!-- Foreground ridge -->
+      <path d="M0,460 L280,360 L540,425 L840,345 L1120,415 L1440,375 L1440,500 L0,500 Z" fill="#18324d"/>
+    </svg>
+
+    <div class="cover-card">
+      <div class="cover-badge">2027 Bilingual Diary</div>
+      <div class="cover-title">Khine Yin Phyu</div>
+      <div class="cover-sub">မြန်မာ - အင်္ဂလိပ် နှစ်ဘာသာ နေ့စဉ်မှတ်တမ်း<br>English &amp; Myanmar Personal Journal</div>
+
+      <input type="password" id="passwordInput" class="cover-input" placeholder="Enter Password / လျှို့ဝှက်နံပါတ် ရိုက်ထည့်ပါ" />
+      <button class="cover-btn" id="loginBtn">Open Diary / ဖွင့်မည်</button>
+      <div class="cover-msg" id="coverMsg"></div>
+
+      <div class="location-note">
+        🏔️ Inspired by <strong>Hkakabo Razi (ခါကာဘိုရာဇီ)</strong>, Myanmar's Highest Peak
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appScreen">
+    <header>
+      <div class="brand">
+        <h1>Khine Yin Phyu — 2027</h1>
+        <p>Personal Bilingual Diary | ကိုယ်ပိုင် နှစ်ဘာသာ ဒိုင်ယာရီ</p>
+      </div>
+      <div class="header-actions">
+        <div class="rose-pill" id="roseCounterBtn">🌹 <span id="roseCount">0</span> Roses</div>
+        <button class="btn-sm" id="exportBtn">Backup JSON</button>
+        <button class="btn-sm" id="lockBtn">Lock / ပိတ်မည်</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- LEFT SIDEBAR: CALENDAR & HOLIDAYS -->
+      <aside class="panel">
+        <div class="cal-header">
+          <button class="cal-nav" id="prevMonthBtn">‹</button>
+          <div class="cal-title" id="calMonthTitle">January 2027</div>
+          <button class="cal-nav" id="nextMonthBtn">›</button>
+        </div>
+
+        <div class="weekdays">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div class="days-grid" id="daysGrid"></div>
+
+        <div class="holiday-list">
+          <h3>2027 Holidays / အထူးနေ့ရက်များ</h3>
+          <div id="monthHolidayList"></div>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANEL: BILINGUAL DIARY EDITOR -->
+      <main class="panel">
+        <div class="bilingual-page-header">
+          <div>
+            <div class="date-en" id="headerDateEn">January 1, 2027 — Friday</div>
+            <div class="date-mm" id="headerDateMm">၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ (၁) ရက် — သောကြာနေ့</div>
+            <div id="holidayBadgeContainer"></div>
+          </div>
+          <div style="font-size:12px; color:var(--muted); text-align:right;">
+            Daily Entry Pages<br><strong id="pageCountLabel">Page 1 of 1</strong>
+          </div>
+        </div>
+
+        <!-- Expandable Pages -->
+        <div class="page-tabs" id="pageTabs"></div>
+
+        <!-- Language View Toggle -->
+        <div class="lang-mode-row">
+          <button class="page-tab active" data-mode="both">Both (နှစ်ဘာသာတွဲ)</button>
+          <button class="page-tab" data-mode="en">English Only</button>
+          <button class="page-tab" data-mode="mm">မြန်မာသီးသန့်</button>
+        </div>
+
+        <!-- Mood / Weather / Title -->
+        <div class="meta-row">
+          <div class="field">
+            <label>Title / ခေါင်းစဉ်</label>
+            <input type="text" id="entryTitle" placeholder="Today's title..." />
+          </div>
+          <div class="field">
+            <label>Mood / စိတ်ခံစားချက်</label>
+            <select id="entryMood">
+              <option value="Peaceful">😌 Peaceful (ငြိမ်းချမ်း)</option>
+              <option value="Happy">😊 Happy (ပျော်ရွှင်)</option>
+              <option value="Grateful">🙏 Grateful (ကျေးဇူးတင်)</option>
+              <option value="Reflective">🤔 Reflective (တွေးတော)</option>
+              <option value="Inspired">✨ Inspired (စိတ်အားထက်သန်)</option>
+              <option value="Tired">😴 Tired (ပင်ပန်း)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Weather / ရာသီဥတု</label>
+            <input type="text" id="entryWeather" placeholder="Sunny, Snowy, Rainy..." />
+          </div>
+        </div>
+
+        <!-- Editors -->
+        <div class="editor-grid" id="editorGrid">
+          <div class="field" id="enBox">
+            <label>English Entry</label>
+            <textarea id="entryEn" placeholder="Write your thoughts in English..."></textarea>
+          </div>
+          <div class="field" id="mmBox">
+            <label>မြန်မာဘာသာ မှတ်တမ်း</label>
+            <textarea id="entryMm" placeholder="ဒီနေ့အတွက် မှတ်တမ်းများကို မြန်မာလို ရေးပါ..."></textarea>
+          </div>
+        </div>
+
+        <div class="editor-footer">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button class="btn-save" id="saveEntryBtn">Save Entry &amp; Earn Rose 🌹</button>
+            <span id="saveStatus" style="font-size:13px; color:#15803d; font-weight:600;"></span>
+          </div>
+          <button class="btn-danger" id="deletePageBtn">Delete This Page</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ROSE REWARD / GARDEN MODAL -->
+  <div class="modal-backdrop" id="roseModal">
+    <div class="modal">
+      <h2 id="roseModalTitle" style="color:var(--primary); font-family:'Playfair Display', serif;">A Rose for You!</h2>
+      <div class="rose-display" id="roseModalIcon">🌹</div>
+      <p id="roseModalText" style="font-size:14px; color:#475569; line-height:1.6;"></p>
+      <div class="garden-grid" id="roseGardenGrid" style="display:none;"></div>
+      <button class="btn-save" style="margin-top:16px;" onclick="closeRoseModal()">Close / ပိတ်မည်</button>
+    </div>
+  </div>
+
+  <script>
+    const YEAR = 2027;
+    const STORAGE_KEY = 'khine_yin_phyu_2027_diary_v1';
+    const PWD_KEY = 'khine_yin_phyu_2027_pwd';
+
+    const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const MONTHS_MM = ['ဇန်နဝါရီ','ဖေဖော်ဝါရီ','မတ်','ဧပြီ','မေ','ဇွန်','ဇူလိုင်','ဩဂုတ်','စက်တင်ဘာ','အောက်တိုဘာ','နိုဝင်ဘာ','ဒီဇင်ဘာ'];
+    const DAYS_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const DAYS_MM = ['တနင်္ဂနွေနေ့','တနင်္လာနေ့','အင်္ဂါနေ့','ဗုဒ္ဓဟူးနေ့','ကြာသပတေးနေ့','သောကြာနေ့','စနေနေ့'];
+
+    // 2027 Holidays (Myanmar & Canada / International)
+    const HOLIDAYS = {
+      '2027-01-01': "New Year's Day / နှစ်သစ်ကူးနေ့",
+      '2027-01-04': "Myanmar Independence Day / မြန်မာ့ လွတ်လပ်ရေးနေ့",
+      '2027-02-12': "Union Day (Myanmar) / ပြည်ထောင်စုနေ့",
+      '2027-03-02': "Peasants' Day / တောင်သူလယ်သမားနေ့",
+      '2027-03-27': "Armed Forces Day / တော်လှန်ရေးနေ့",
+      '2027-04-13': "Thingyan Eve / သင်္ကြန်အကြိုနေ့",
+      '2027-04-14': "Thingyan (Akya) / သင်္ကြန်အကျနေ့",
+      '2027-04-15': "Thingyan (Akyat) / သင်္ကြန်အကြတ်နေ့",
+      '2027-04-16': "Thingyan (Atat) / သင်္ကြန်အတက်နေ့",
+      '2027-04-17': "Myanmar New Year's Day / မြန်မာနှစ်ဆန်းတစ်ရက်နေ့",
+      '2027-05-01': "Labour Day / အလုပ်သမားနေ့",
+      '2027-07-01': "Canada Day / ကနေဒါနေ့",
+      '2027-07-19': "Martyrs' Day / အာဇာနည်နေ့",
+      '2027-12-25': "Christmas Day / ခရစ္စမတ်နေ့"
+    };
+
+    function toMmDigits(num) {
+      const mm = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
+      return String(num).split('').map(c => mm[c] !== undefined ? mm[c] : c).join('');
+    }
+
+    function formatDateKey(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    // State
+    let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    // Structure: data[dateKey] = { pages: [{ title, mood, weather, en, mm }], roseEarned: boolean }
+    let currentMonth = 0; // Jan
+    let selectedDateKey = '2027-01-01';
+    let activePageIndex = 0;
+    let langMode = 'both';
+
+    // Password / Cover
+    const coverScreen = document.getElementById('coverScreen');
+    const appScreen = document.getElementById('appScreen');
+    const pwdInput = document.getElementById('passwordInput');
+    const coverMsg = document.getElementById('coverMsg');
+
+    function initCoverText() {
+      const savedPwd = localStorage.getItem(PWD_KEY);
+      if (!savedPwd) {
+        coverMsg.textContent = 'First time? Type a new password to lock your diary.';
+      }
+    }
+    initCoverText();
+
+    document.getElementById('loginBtn').addEventListener('click', handleLogin);
+    pwdInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+
+    function handleLogin() {
+      const val = pwdInput.value.trim();
+      const savedPwd = localStorage.getItem(PWD_KEY);
+      if (!val) {
+        coverMsg.textContent = 'Please enter a password / လျှို့ဝှက်နံပါတ် ရိုက်ထည့်ပါ';
+        return;
+      }
+      if (!savedPwd) {
+        localStorage.setItem(PWD_KEY, btoa(val));
+        openApp();
+      } else if (btoa(val) === savedPwd) {
+        openApp();
+      } else {
+        coverMsg.textContent = 'Incorrect password / လျှို့ဝှက်နံပါတ် မှားနေပါသည်';
+      }
+    }
+
+    function openApp() {
+      coverScreen.style.display = 'none';
+      appScreen.style.display = 'block';
+      pwdInput.value = '';
+      renderCalendar();
+      loadDate(selectedDateKey);
+      updateRoseCount();
+    }
+
+    document.getElementById('lockBtn').addEventListener('click', () => {
+      appScreen.style.display = 'none';
+      coverScreen.style.display = 'flex';
+      coverMsg.textContent = '';
+    });
+
+    // Calendar
+    document.getElementById('prevMonthBtn').addEventListener('click', () => {
+      if (currentMonth > 0) { currentMonth--; renderCalendar(); }
+    });
+    document.getElementById('nextMonthBtn').addEventListener('click', () => {
+      if (currentMonth < 11) { currentMonth++; renderCalendar(); }
+    });
+
+    function renderCalendar() {
+      document.getElementById('calMonthTitle').textContent = `${MONTHS_EN[currentMonth]} (${MONTHS_MM[currentMonth]}) ${YEAR}`;
+      const grid = document.getElementById('daysGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(YEAR, currentMonth, 1).getDay();
+      const daysInMonth = new Date(YEAR, currentMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += `<div></div>`;
+      }
+
+      const monthHolidayList = document.getElementById('monthHolidayList');
+      monthHolidayList.innerHTML = '';
+      let hasHolidays = false;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = formatDateKey(YEAR, currentMonth, d);
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+        if (key === selectedDateKey) cell.classList.add('active');
+        if (HOLIDAYS[key]) {
+          cell.classList.add('holiday');
+          hasHolidays = true;
+          const hItem = document.createElement('div');
+          hItem.className = 'holiday-item';
+          hItem.innerHTML = `<strong>${MONTHS_EN[currentMonth]} ${d}:</strong> ${HOLIDAYS[key]}`;
+          hItem.onclick = () => loadDate(key);
+          monthHolidayList.appendChild(hItem);
+        }
+
+        const entry = data[key];
+        let dots = '';
+        if (entry && entry.roseEarned) dots += '🌹';
+
+        cell.innerHTML = `<span>${d}</span><div class="dot-row">${dots}</div>`;
+        cell.onclick = () => loadDate(key);
+        grid.appendChild(cell);
+      }
+
+      if (!hasHolidays) {
+        monthHolidayList.innerHTML = `<div style="font-size:12px; color:#64748b;">No major holidays listed for this month.</div>`;
+      }
+    }
+
+    // Load Date & Pages
+    function ensureDateRecord(key) {
+      if (!data[key]) {
+        data[key] = {
+          roseEarned: false,
+          pages: [{ title: '', mood: 'Peaceful', weather: '', en: '', mm: '' }]
+        };
+      }
+      if (!data[key].pages || data[key].pages.length === 0) {
+        data[key].pages = [{ title: '', mood: 'Peaceful', weather: '', en: '', mm: '' }];
+      }
+    }
+
+    function loadDate(key) {
+      selectedDateKey = key;
+      activePageIndex = 0;
+      const [y, m, d] = key.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+
+      document.getElementById('headerDateEn').textContent = `${MONTHS_EN[m - 1]} ${d}, ${y} — ${DAYS_EN[dt.getDay()]}`;
+      document.getElementById('headerDateMm').textContent = `${toMmDigits(y)} ခုနှစ်၊ ${MONTHS_MM[m - 1]}လ (${toMmDigits(d)}) ရက် — ${DAYS_MM[dt.getDay()]}`;
+
+      const badgeBox = document.getElementById('holidayBadgeContainer');
+      badgeBox.innerHTML = HOLIDAYS[key] ? `<span class="holiday-badge">🎉 ${HOLIDAYS[key]}</span>` : '';
+
+      renderPageTabs();
+      populateEditor();
+      renderCalendar();
+    }
+
+    function renderPageTabs() {
+      const rec = data[selectedDateKey];
+      const count = rec ? rec.pages.length : 1;
+      const tabs = document.getElementById('pageTabs');
+      tabs.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'page-tab' + (i === activePageIndex ? ' active' : '');
+        btn.textContent = `Page ${i + 1}`;
+        btn.onclick = () => {
+          saveDraftToMemory();
+          activePageIndex = i;
+          renderPageTabs();
+          populateEditor();
+        };
+        tabs.appendChild(btn);
+      }
+
+      const addBtn = document.createElement('button');
+      addBtn.className = 'add-page-btn';
+      addBtn.textContent = '+ Add Page (စာမျက်နှာသစ်ထပ်တိုးရန်)';
+      addBtn.onclick = () => {
+        ensureDateRecord(selectedDateKey);
+        saveDraftToMemory();
+        data[selectedDateKey].pages.push({ title: '', mood: 'Peaceful', weather: '', en: '', mm: '' });
+        activePageIndex = data[selectedDateKey].pages.length - 1;
+        renderPageTabs();
+        populateEditor();
+      };
+      tabs.appendChild(addBtn);
+
+      document.getElementById('pageCountLabel').textContent = `Page ${activePageIndex + 1} of ${count}`;
+    }
+
+    function populateEditor() {
+      const rec = data[selectedDateKey];
+      const page = (rec && rec.pages[activePageIndex]) ? rec.pages[activePageIndex] : { title: '', mood: 'Peaceful', weather: '', en: '', mm: '' };
+      document.getElementById('entryTitle').value = page.title || '';
+      document.getElementById('entryMood').value = page.mood || 'Peaceful';
+      document.getElementById('entryWeather').value = page.weather || '';
+      document.getElementById('entryEn').value = page.en || '';
+      document.getElementById('entryMm').value = page.mm || '';
+    }
+
+    function saveDraftToMemory() {
+      ensureDateRecord(selectedDateKey);
+      data[selectedDateKey].pages[activePageIndex] = {
+        title: document.getElementById('entryTitle').value,
+        mood: document.getElementById('entryMood').value,
+        weather: document.getElementById('entryWeather').value,
+        en: document.getElementById('entryEn').value,
+        mm: document.getElementById('entryMm').value
+      };
+    }
+
+    // Save Entry & Reward Rose
+    document.getElementById('saveEntryBtn').addEventListener('click', () => {
+      ensureDateRecord(selectedDateKey);
+      saveDraftToMemory();
+
+      const hasContent = data[selectedDateKey].pages.some(p => (p.en && p.en.trim()) || (p.mm && p.mm.trim()) || (p.title && p.title.trim()));
+      let earnedNewRose = false;
+
+      if (hasContent && !data[selectedDateKey].roseEarned) {
+        data[selectedDateKey].roseEarned = true;
+        earnedNewRose = true;
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      updateRoseCount();
+      renderCalendar();
+
+      const status = document.getElementById('saveStatus');
+      status.textContent = '✓ Saved!';
+      setTimeout(() => status.textContent = '', 2500);
+
+      if (earnedNewRose) {
+        showRoseRewardModal();
+      }
+    });
+
+    // Delete current page
+    document.getElementById('deletePageBtn').addEventListener('click', () => {
+      const rec = data[selectedDateKey];
+      if (!rec) return;
+      if (rec.pages.length === 1) {
+        rec.pages[0] = { title: '', mood: 'Peaceful', weather: '', en: '', mm: '' };
+        rec.roseEarned = false;
+      } else {
+        rec.pages.splice(activePageIndex, 1);
+        activePageIndex = Math.max(0, activePageIndex - 1);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      renderPageTabs();
+      populateEditor();
+      updateRoseCount();
+      renderCalendar();
+    });
+
+    // Language Mode Switch
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        langMode = btn.dataset.mode;
+        const grid = document.getElementById('editorGrid');
+        const enBox = document.getElementById('enBox');
+        const mmBox = document.getElementById('mmBox');
+
+        if (langMode === 'both') {
+          grid.classList.remove('single');
+          enBox.style.display = 'block';
+          mmBox.style.display = 'block';
+        } else if (langMode === 'en') {
+          grid.classList.add('single');
+          enBox.style.display = 'block';
+          mmBox.style.display = 'none';
+        } else {
+          grid.classList.add('single');
+          enBox.style.display = 'none';
+          mmBox.style.display = 'block';
+        }
+      });
+    });
+
+    // Rose Counter & Modals
+    function countRoses() {
+      return Object.values(data).filter(r => r && r.roseEarned).length;
+    }
+
+    function updateRoseCount() {
+      document.getElementById('roseCount').textContent = countRoses();
+    }
+
+    function showRoseRewardModal() {
+      document.getElementById('roseModalTitle').textContent = 'A Rose for Your Day! 🌹';
+      document.getElementById('roseModalIcon').textContent = '🌹';
+      document.getElementById('roseModalText').innerHTML = `ဒီနေ့အတွက် မှတ်တမ်းရေးပြီးလို့ <strong>နှင်းဆီတစ်ပွင့်</strong> လက်ဆောင်ရရှိပါပြီ။<br>You earned a rose for writing on <strong>${selectedDateKey}</strong>!`;
+      document.getElementById('roseGardenGrid').style.display = 'none';
+      document.getElementById('roseModal').style.display = 'flex';
+    }
+
+    document.getElementById('roseCounterBtn').addEventListener('click', () => {
+      const total = countRoses();
+      document.getElementById('roseModalTitle').textContent = `Your Rose Garden (${total})`;
+      document.getElementById('roseModalIcon').textContent = '💐';
+      document.getElementById('roseModalText').textContent = total > 0
+        ? `သင်စုဆောင်းထားတဲ့ နှင်းဆီပန်း စုစုပေါင်း (${toMmDigits(total)}) ပွင့် ရှိပါတယ်။`
+        : 'Write your first diary entry to earn your first rose!';
+      const g = document.getElementById('roseGardenGrid');
+      g.innerHTML = total > 0 ? '🌹'.repeat(total) : '';
+      g.style.display = total > 0 ? 'flex' : 'none';
+      document.getElementById('roseModal').style.display = 'flex';
+    });
+
+    function closeRoseModal() {
+      document.getElementById('roseModal').style.display = 'none';
+    }
+
+    // Export JSON Backup
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Khine-Yin-Phyu-2027-Diary-Backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
